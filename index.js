@@ -12,8 +12,26 @@ function calculateOrder(order) {
         total
     };
 }
+// Проверка корректности заказа
+function validateOrder(order) {
+    if (order.productName.trim() === "") {
+        return "название товара не должно быть пустым";
+    }
+    if (!Number.isFinite(order.unitPrice) || order.unitPrice < 0) {
+        return "цена должна быть неотрицательным конечным числом";
+    }
+    if (!Number.isInteger(order.quantity) || order.quantity <= 0) {
+        return "количество должно быть целым числом больше 0";
+    }
+    return null;
+}
 // Печать результата расчёта
 function printOrder(order) {
+    const error = validateOrder(order);
+    if (error !== null) {
+        console.log(`Ошибка заказа «${order.productName}»: ${error}`);
+        return;
+    }
     const result = calculateOrder(order);
     console.log(`${order.productName} | подытог: ${result.subtotal} | доставка: ${result.delivery} | срочность: ${result.urgency} | итого: ${result.total}`);
 }
@@ -32,6 +50,20 @@ const orders = [
         quantity: 2,
         deliveryMethod: "courier",
         urgent: true
+    },
+    {
+        productName: "Значок",
+        unitPrice: 150,
+        quantity: 0,
+        deliveryMethod: "pickup",
+        urgent: false
+    },
+    {
+        productName: "Плакат",
+        unitPrice: -100,
+        quantity: 1,
+        deliveryMethod: "courier",
+        urgent: false
     }
 ];
 // Вывод результатов
